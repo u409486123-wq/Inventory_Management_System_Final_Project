@@ -1,0 +1,31 @@
+﻿WINDOWS ACCEPTANCE CHECKLIST - run on target computer before submitting
+[ ] Extract ZIP, launch Start-Inventory.bat, login form opens.
+[ ] Wrong username/password rejected; admin/admin123 accepted.
+[ ] Initial products visible (8 sample records).
+[ ] Search by code P001, name Milk, category Food; clear search restores rows.
+[ ] Ctrl+N opens Add Product; required input validation shown.
+[ ] Add TEST01 with quantity 3, prices 10/15, today's added date, expiry +10 days.
+[ ] Duplicate TEST01 is rejected.
+[ ] Low stock filter includes TEST01; quantity highlighted.
+[ ] Expiry alerts filter includes TEST01; expiry highlighted.
+[ ] Double-click TEST01 opens populated edit screen.
+[ ] Update quantity to 12, confirm; low-stock result no longer includes TEST01.
+[ ] Cancel deletion (No) keeps record, then confirm deletion (Yes) removes record.
+[ ] Close/relaunch; persisted records load.
+[ ] In Access, open Data/Inventory.accdb, inspect Products and Users.
+[ ] Record actual 3-5 minute video and include the MP4.
+Note: test data expires relative to system date, so fixed sample dates age; TEST01 uses dates selected at recording time.
+
+Completed Windows build & automated end-to-end checks (2026-12-18):
+- Built InventoryManagementSystem.sln with MSBuild 4.8 for Release|x86, Release|x64, and Debug|x86 with 0 errors.
+- Verified Start-Inventory.bat 32-bit/64-bit ACE InprocServer32 registry detection (correctly selects x86 on 32-bit ACE systems).
+- Connected to Inventory.accdb via Microsoft.ACE.OLEDB.16.0 (x86) using relative path.
+- Verified Authenticate(): rejected wrong password, accepted admin/admin123.
+- Verified GetProducts(): All=8 rows, ProductCode("P001")=1, ProductName("Milk")=1, Category("Food")=4, Low stock(<=5)=3, Expiry(<=30 days)=2.
+- Verified InsertProduct("TEST01"), duplicate ProductCode rejection, UpdateProduct(qty=12, ExpiryDate=null), and DeleteProduct("TEST01").
+- Verified all 4 WinForms (LoginForm, MainForm, AddProductForm, EditProductForm) instantiate cleanly.
+- Verified relocated folder execution in %TEMP%\IMS_Relocated_Test (relative path resolved to relocated Inventory.accdb, 8 rows loaded).
+
+Not executed automatically (requires interactive student action):
+- Opening and stepping through the UI manually inside Visual Studio IDE.
+- Recording the 3-5 minute student-narrated Demo.mp4 video (script provided in Video-Recording-Guide-AR.txt).
